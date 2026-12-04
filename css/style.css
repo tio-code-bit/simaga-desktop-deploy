@@ -1,0 +1,189 @@
+@font-face{font-family:'MI';src:url('../assets/fonts/material-icons.woff2') format('woff2');font-display:block}
+@font-face{font-family:'MIO';src:url('../assets/fonts/material-icons-outlined.woff2') format('woff2');font-display:block}
+@font-face{font-family:'MIR';src:url('../assets/fonts/material-icons-round.woff2') format('woff2');font-display:block}
+.mi{font-family:'MI';font-weight:400;font-style:normal;font-size:24px;width:1em;height:1em;line-height:1;display:inline-block;overflow:hidden;white-space:nowrap;direction:ltr;letter-spacing:normal;text-transform:none;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';-webkit-font-smoothing:antialiased;flex:none;user-select:none;vertical-align:middle}
+.mi.o{font-family:'MIO'}.mi.r{font-family:'MIR'}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:1.43;letter-spacing:.25px;color:#1D1B20;background:#FEF7FF}
+#app{position:fixed;inset:0}
+button,input,textarea{font:inherit;letter-spacing:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+button:disabled{cursor:default}
+.col{display:flex;flex-direction:column;min-width:0;min-height:0}
+.row{display:flex;flex-direction:row;align-items:center;min-width:0}
+.grow{flex:1 1 0;min-width:0;min-height:0}
+.ellipsis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pre{white-space:pre-line}
+.center{display:flex;align-items:center;justify-content:center;text-align:center}
+.scroll{overflow:auto}
+.abu{color:#757575}
+.ink{cursor:pointer;position:relative}
+.ink:hover{filter:brightness(.97)}
+
+/* ---------- tombol (Material 3, kepadatan desktop) ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:32px;padding:0 24px;border-radius:40px;font-size:14px;font-weight:500;letter-spacing:.1px;white-space:nowrap;cursor:pointer;position:relative;color:#6750A4;background:transparent;flex:none}
+.btn:hover:not(:disabled){box-shadow:inset 0 0 0 100px rgba(103,80,164,.08)}
+.btn.ikon{padding:0 24px 0 16px}
+.btn .mi{font-size:18px}
+.btn.elevated{background:#F7F2FA;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.btn.elevated:hover:not(:disabled){box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.btn.outlined{border:1px solid #79747E}
+.btn.text{padding:0 12px}
+.btn.filled{background:#6750A4;color:#fff}
+.btn.filled:hover:not(:disabled),.btn.solid:hover:not(:disabled){filter:brightness(1.08);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.btn:disabled{color:rgba(29,27,32,.38)!important;box-shadow:none}
+.btn.elevated:disabled,.btn.filled:disabled{background:rgba(29,27,32,.12)!important}
+.btn.outlined:disabled{border-color:rgba(29,27,32,.12)}
+.btn:disabled .mi{color:inherit}
+.iconbtn{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#49454F;flex:none;cursor:pointer}
+.iconbtn:hover:not(:disabled){background:rgba(29,27,32,.08)}
+.iconbtn:disabled{color:rgba(29,27,32,.38)}
+.iconbtn:disabled .mi{color:inherit!important}
+
+/* ---------- kolom isian ---------- */
+.tf{position:relative;display:flex;align-items:center;min-height:48px;border:1px solid #79747E;border-radius:4px;background:transparent;cursor:text}
+.tf:focus-within{border-color:#6750A4;box-shadow:0 0 0 1px #6750A4}
+.tf>.pfx{width:44px;display:flex;justify-content:center;color:#49454F;flex:none}
+.tf>.sfx{display:flex;align-items:center;padding-right:8px;color:#49454F;flex:none;gap:2px}
+.tf input,.tf textarea,.tf .isi{flex:1;width:100%;min-width:0;border:0;outline:0;background:transparent;font-size:16px;letter-spacing:.5px;line-height:24px;padding:11px 15px;resize:none;caret-color:#6750A4}
+.tf>.pfx+input,.tf>.pfx+.isi,.tf>.pfx+textarea,.tf>.pfx+.fix{padding-left:2px}
+.tf .fix{padding-left:15px;font-size:16px;color:#49454F;white-space:pre}
+.tf .fix+input{padding-left:0}
+.tf>label{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#49454F;font-size:16px;padding:0 4px;pointer-events:none;transition:.15s;white-space:nowrap}
+.tf.hasp>label{left:40px}
+.tf.area>label{top:23px}
+.tf:focus-within>label,.tf.isi-ada>label{top:0!important;left:11px;font-size:12px;background:var(--lbl,#fff);line-height:14px}
+.tf:focus-within>label{color:#6750A4}
+.tf:not(:focus-within):not(.isi-ada) .fix{visibility:hidden}
+.tf ::placeholder{color:#49454F;opacity:1}
+.tf.labelled:not(:focus-within) ::placeholder{color:transparent}
+.tf.click,.tf.click input{cursor:pointer}
+.helper{font-size:12px;color:#49454F;padding:4px 16px 0;letter-spacing:.4px}
+.tf.cari{min-height:44px;background:#fff;border-color:#E0E0E0;border-radius:10px}
+.tf.cari:focus-within{border-color:#6750A4}
+.tf.cari>.pfx{width:48px}
+
+/* ---------- dialog, snackbar, menu, tooltip ---------- */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.54);display:flex;align-items:center;justify-content:center;padding:24px 40px;z-index:20;animation:fade .15s}
+@keyframes fade{from{opacity:0}}
+.dialog{background:#ECE6F0;border-radius:28px;max-width:100%;max-height:100%;display:flex;flex-direction:column;overflow:hidden;--lbl:#ECE6F0}
+.alert{min-width:280px;max-width:min(560px,100%);padding:24px}
+.alert>h2{font-size:24px;font-weight:400;line-height:32px;letter-spacing:0;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.alert>.body{color:#49454F;overflow:auto;padding-top:6px;margin-top:-6px;flex:0 1 auto;min-height:0}
+.alert>.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+#snack{position:fixed;left:0;right:0;bottom:0;background:#322F35;color:#F5EFF7;padding:14px 24px;z-index:19;animation:naik .2s}
+@keyframes naik{from{transform:translateY(100%)}}
+.menu{position:fixed;z-index:50;background:#F3EDF7;border-radius:4px;box-shadow:0 3px 12px rgba(0,0,0,.28);padding:8px 0;max-height:340px;overflow:auto;color:#1D1B20}
+.menu>button{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:0 16px;text-align:left;white-space:nowrap}
+.menu>button:hover,.menu>button.sel{background:rgba(29,27,32,.1)}
+.menu-bg{position:fixed;inset:0;z-index:49}
+.dd{display:inline-flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer;white-space:nowrap;min-height:48px;flex:none}
+.dd .mi{color:#616161}
+#tip{position:fixed;z-index:70;background:rgba(97,97,97,.92);color:#fff;font-size:12px;border-radius:4px;padding:4px 8px;pointer-events:none;max-width:420px}
+
+/* ---------- pemilih tanggal & jam ---------- */
+.dialog.picker{width:328px;padding:0}
+.picker .head{padding:16px 24px 12px;border-bottom:1px solid #CAC4D0}
+.picker .head small{font-size:14px;color:#49454F;font-weight:500}
+.picker .head div{font-size:32px;margin-top:22px;letter-spacing:0}
+.picker .nav{display:flex;align-items:center;padding:8px 12px 0 16px}
+.picker .grid{display:grid;grid-template-columns:repeat(7,40px);justify-content:center;gap:2px;padding:6px 12px;min-height:290px;align-content:start}
+.picker .grid span,.picker .grid button{height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.picker .grid button:hover{background:rgba(103,80,164,.1)}
+.picker .grid button.today{border:1px solid #6750A4;color:#6750A4}
+.picker .grid button.sel{background:#6750A4;color:#fff}
+.picker .years{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;height:296px;overflow:auto}
+.picker .years button{height:36px;border-radius:20px}
+.picker .years button.sel{background:#6750A4;color:#fff}
+.picker .foot{display:flex;justify-content:flex-end;gap:8px;padding:8px 12px 12px}
+.jamkotak{width:96px;height:80px;border-radius:8px;background:#E6E0E9;font-size:56px;display:flex;align-items:center;justify-content:center;letter-spacing:0}
+.jamkotak.sel{background:#EADDFF;color:#21005D}
+.dial{position:relative;width:256px;height:256px;border-radius:50%;background:#E6E0E9;margin:24px auto 8px;cursor:pointer;flex:none}
+.dial span{position:absolute;width:40px;height:40px;margin:-20px;display:flex;align-items:center;justify-content:center;border-radius:50%;pointer-events:none;z-index:1}
+.dial span.sel{background:#6750A4;color:#fff}
+.dial i{position:absolute;left:127px;top:128px;width:2px;background:#6750A4;transform-origin:50% 0;pointer-events:none}
+.ampm{display:flex;flex-direction:column;border:1px solid #79747E;border-radius:8px;overflow:hidden;height:80px;margin-left:12px}
+.ampm button{width:52px;flex:1;font-weight:500}
+.ampm button.sel{background:#FFD8E4;color:#31111D}
+
+/* ---------- login ---------- */
+.login{position:absolute;inset:0;overflow:hidden;background:linear-gradient(to bottom right,#fff 0%,#F1F6FE 45%,#F5F8FD 100%)}
+.login>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left bottom}
+.kanvas{position:absolute;left:0;top:0;width:1500px;height:944px;transform-origin:0 0;color:#0B1B3F;line-height:1;letter-spacing:0}
+.abs{position:absolute}
+.kartu-login{position:absolute;left:758px;top:95px;width:655px;height:722px;background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(22,104,227,.05)}
+.lf{position:absolute;left:54px;width:547px;height:66px;display:flex;align-items:center;border:1px solid #D5DEEC;border-radius:8px;background:#fff;color:#5B6B8C;cursor:text}
+.lf:focus-within{border-color:#1668E3;box-shadow:0 0 0 .6px #1668E3}
+.lf>.mi{font-size:28px;margin:0 20px 0 22px}
+.lf input{flex:1;min-width:0;border:0;outline:0;font-size:22px;color:#0B1B3F;caret-color:#1668E3;background:transparent}
+.lf input::placeholder{color:#9AA8C3}
+.lf button{margin-right:20px;color:#5B6B8C;display:flex}
+.lf button .mi{font-size:28px}
+
+/* ---------- kerangka admin ---------- */
+.shell{display:flex;width:100%;height:100%}
+.sidebar{width:224px;height:100%;flex:none;display:flex;flex-direction:column;color:#fff;background:linear-gradient(#1E4FA3,#173F86,#123470)}
+.sidebar.dir{background:linear-gradient(#0F4194,#0A2E78,#0A2A6B)}
+.sidebar .top{flex:1;min-height:0;overflow-y:auto;text-align:center;padding-top:18px}
+.sidebar .nama{font-size:24px;font-weight:800;line-height:1.35;margin-top:6px}
+.sidebar .pt{font-size:11px;color:rgba(255,255,255,.7);margin-bottom:18px}
+.sidebar.dir .pt{color:#fff}
+.menuitem{display:flex;align-items:center;gap:12px;margin:2px 12px;padding:10px 12px;border-radius:10px;font-size:13.5px;font-weight:500;text-align:left;width:calc(100% - 24px);cursor:pointer;flex:none}
+.menuitem .mi{font-size:21px}
+.menuitem:hover{background:rgba(255,255,255,.08)}
+.menuitem.aktif{background:#1668E3;font-weight:700}
+.sidebar hr{border:0;border-top:1px solid rgba(255,255,255,.3);margin:0 18px 6px}
+.menuitem.keluar{margin:0 12px 12px;font-weight:400}
+.isi-admin{flex:1;min-width:0;position:relative;overflow:hidden;background:#F5F5F5}
+.zoom{position:absolute;left:0;top:0;width:calc(100% / .78);height:calc(100% / .78);transform:scale(.78);transform-origin:0 0;display:flex;flex-direction:column}
+.page{flex:1;min-height:0;display:flex;flex-direction:column;padding:30px}
+.page h1{font-size:30px;font-weight:700;line-height:1.35;letter-spacing:0}
+.panel{background:#fff;border-radius:15px;flex:1 1 0;min-height:0;overflow:auto;padding:20px}
+.kotak{border:1px solid #EEE;border-radius:12px}
+.avatar{border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;background:#EADDFF;color:#21005D;font-size:16px}
+.avatar.biru{background:rgba(30,79,163,.08);color:#1E4FA3;font-weight:700}
+.pill{border-radius:20px;font-weight:600;font-size:12px;white-space:nowrap;flex:none}
+.tile{display:flex;align-items:center;gap:16px;padding:8px 24px 8px 16px;min-height:64px}
+.tile .t{font-size:16px;letter-spacing:.5px}
+.tile .s{color:#49454F}
+
+/* ---------- dashboard ---------- */
+.dash{flex:1;min-height:0;overflow:auto;background:#F4F7FD;padding:24px;color:#0B1B3F}
+.dash .baris{display:flex;gap:20px;margin-bottom:20px}
+.dash .baris:last-child{margin:0}
+.kartu{background:#fff;border:1px solid #E3EAF6;border-radius:16px;box-shadow:0 6px 20px rgba(31,107,242,.04);padding:22px;display:flex;flex-direction:column;min-width:0}
+.jkartu{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;line-height:1.35;flex:none}
+.jkartu>.mi{color:#1F6BF2}
+.jkartu>.aksi{margin-left:auto;font-size:13px}
+.stat{flex:1;min-width:0;position:relative;overflow:hidden;border:1px solid;border-radius:16px;display:flex;align-items:center;gap:16px;padding:0 22px;box-shadow:0 6px 20px rgba(31,107,242,.04)}
+.stat .batang{position:absolute;right:14px;bottom:0;display:flex;align-items:flex-end;gap:6px}
+.stat .batang i{width:14px;border-radius:3px 3px 0 0;opacity:.14}
+.bulat{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.titik{border-radius:50%;display:inline-block;flex:none}
+.cwrap{flex:1 1 0;min-height:0;position:relative}
+.cwrap canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+
+/* ---------- direktur ---------- */
+.dir-isi{flex:1;min-width:0;display:flex;flex-direction:column;background:linear-gradient(to bottom right,#E6EFFC,#F5F9FF);color:#0B1B3F}
+.dir-konten{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+.footer{height:34px;flex:none;display:flex;align-items:center;padding:0 24px;background:rgba(255,255,255,.55);border-top:1px solid rgba(22,104,227,.08);font-size:11.5px;white-space:pre}
+.footer .mi{font-size:15px;color:#0F4194}
+.dkartu{background:#fff;border-radius:16px;box-shadow:0 6px 18px rgba(15,65,148,.08);min-width:0}
+.dpanel{overflow:hidden;display:flex;flex-direction:column}
+.dpanel>header{height:42px;flex:none;display:flex;align-items:center;gap:8px;padding:0 14px;background:#0F4194;color:#fff;font-size:15px;font-weight:800}
+.dpanel>header>.aksi{margin-left:auto}
+.lihat{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.15);border-radius:20px;padding:4px 10px;font-size:12px;font-weight:600;color:#fff}
+table.data{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}
+table.data th{background:#EAF1FD;height:56px;font-weight:800;text-align:left}
+table.data td{height:48px;border-top:1px solid #CAC4D0}
+table.data th,table.data td{padding:0 28px}
+table.data th:first-child,table.data td:first-child{padding-left:24px}
+table.data th:last-child,table.data td:last-child{padding-right:24px}
+
+/* ---------- slip gaji ---------- */
+.kertas-area{flex:1 1 0;overflow:auto;background:#E5E5E5;padding:16px}
+.kertas{width:595px;height:842px;background:#fff;color:#000;padding:36px;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(0,0,0,.3);transform-origin:0 0;font-family:Helvetica,Arial,sans-serif;font-size:11px;line-height:1.25;letter-spacing:0}
+.pdfbar{height:48px;flex:none;background:#6750A4;display:flex;align-items:center;justify-content:space-around}
+.pdfbar .iconbtn{color:#fff}
